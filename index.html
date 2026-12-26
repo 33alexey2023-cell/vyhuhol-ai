@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Выхухоль AI</title>
+<style>
+:root{color-scheme:dark;--bg:#0a100e;--panel:#121c18;--panel2:#1a2922;--line:#2b4438;--green:#79e3a5;--text:#eff8f1;--muted:#9bb2a5;--red:#ff8c8c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#234638 0%,#0a100e 58%);color:var(--text);font:15px/1.5 system-ui,Segoe UI,Arial,sans-serif;min-height:100vh}
+button,input{font:inherit}button{cursor:pointer}.hidden{display:none!important}
+.auth-wrap{min-height:100vh;display:grid;place-items:center;padding:20px}.auth{width:min(420px,100%);background:#121c18;border:1px solid var(--line);border-radius:24px;padding:26px;box-shadow:0 20px 70px #0007}
+.brand{display:flex;align-items:center;gap:12px;margin-bottom:20px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(145deg,#8af0ae,#247a55);display:grid;place-items:center;font-size:27px}
+h1{font-size:21px;margin:0}.muted{color:var(--muted);font-size:13px}.auth h2{margin:12px 0 4px;font-size:22px}
+.field{display:block;margin:14px 0 5px;color:#c5d8cc;font-size:13px}.auth input,.composer input{width:100%;background:#0d1511;border:1px solid var(--line);border-radius:13px;padding:13px;color:var(--text);outline:none}.auth input:focus,.composer input:focus{border-color:var(--green)}
+.primary{background:var(--green);color:#082014;border:0;border-radius:13px;padding:12px 16px;font-weight:750}.full{width:100%;margin-top:17px}.switch{background:none;border:0;color:var(--green);padding:12px 0 0}.error{color:var(--red);font-size:13px;min-height:20px;margin-top:8px}
+.app{height:100vh;display:flex;max-width:1250px;margin:auto;padding:14px;gap:14px}
+.sidebar{width:245px;flex-shrink:0;background:#101a15;border:1px solid var(--line);border-radius:20px;padding:16px;display:flex;flex-direction:column}
+.sidebrand{display:flex;align-items:center;gap:10px;padding:4px 2px 18px;border-bottom:1px solid var(--line)}.sidebrand .logo{width:40px;height:40px}
+.navbtn{width:100%;text-align:left;background:transparent;color:var(--text);border:1px solid transparent;padding:11px;border-radius:12px;margin-top:8px}.navbtn:hover,.navbtn.active{background:var(--panel2);border-color:var(--line)}
+.sidebottom{margin-top:auto;border-top:1px solid var(--line);padding-top:13px}.userline{font-size:13px;color:var(--muted);overflow-wrap:anywhere}.logout{color:#ffaaaa;background:transparent;border:0;padding:9px 0}
+.main{flex:1;min-width:0;background:#0d1511;border:1px solid var(--line);border-radius:20px;display:flex;flex-direction:column;overflow:hidden}
+.top{display:flex;align-items:center;padding:15px 19px;border-bottom:1px solid var(--line);gap:10px}.top h2{font-size:16px;margin:0}.status{margin-left:auto;border-radius:20px;padding:6px 10px;background:#173126;color:var(--green);font-size:11px}
+.chat{flex:1;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px}.welcome{text-align:center;margin:auto 0 8px}.animal{font-size:50px}.welcome h2{font-size:25px;margin:6px 0}.welcome p{max-width:500px;margin:auto;color:var(--muted)}
+.suggestions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:8px 0 auto}.suggestions button,.toolbtn{background:var(--panel2);border:1px solid var(--line);color:var(--text);padding:9px 12px;border-radius:18px}
+.msg{max-width:85%;padding:12px 15px;border-radius:17px;white-space:pre-wrap;overflow-wrap:anywhere}.bot{align-self:flex-start;background:var(--panel);border:1px solid var(--line);border-bottom-left-radius:5px}.user{align-self:flex-end;background:#24583e;border-bottom-right-radius:5px}
+.msgname{font-size:11px;color:var(--green);margin-bottom:4px}.user .msgname{color:#c3f5d3}.msg a{color:var(--green)}
+.composer{padding:12px 16px 15px;border-top:1px solid var(--line)}.compose-row{display:flex;gap:9px}.composer input{flex:1;min-width:0}.composer .primary{padding:0 20px}.options{display:flex;gap:12px;align-items:center;margin-top:9px;font-size:12px;color:var(--muted);flex-wrap:wrap}.check{display:flex;align-items:center;gap:6px}.check input{width:auto;accent-color:var(--green)}
+.note{font-size:11px;color:#74897d;text-align:center;margin-top:7px}
+@media(max-width:720px){.app{padding:0;height:100dvh;gap:0}.sidebar{width:62px;padding:10px;border-radius:0;border-top:0;border-bottom:0}.sidebrand{justify-content:center}.sidebrand .brandtext,.navbtn span,.userline,.logout span{display:none}.navbtn{text-align:center;padding:12px 4px}.sidebottom{text-align:center}.main{border-radius:0;border:0}.chat{padding:15px}.msg{max-width:94%}.top{padding:13px}.composer{padding:10px}}
+</style></head>
+<body>
+<section class="auth-wrap" id="authView"><div class="auth">
+ <div class="brand"><div class="logo">🦦</div><div><h1>Выхухоль AI</h1><div class="muted">Твой интернет-помощник</div></div></div>
+ <div id="loginPanel"><h2>С возвращением!</h2><div class="muted">Войди в свой локальный аккаунт.</div>
+  <label class="field" for="loginName">Логин</label><input id="loginName" autocomplete="username" placeholder="Например, user123">
+  <label class="field" for="loginPass">Пароль</label><input id="loginPass" type="password" autocomplete="current-password" placeholder="Твой пароль">
+  <button class="primary full" id="loginBtn">Войти</button><div class="error" id="loginError"></div>
+  <button class="switch" id="toRegister">Нет аккаунта? Зарегистрироваться</button>
+ </div>
+ <div id="registerPanel" class="hidden"><h2>Создать аккаунт</h2><div class="muted">Аккаунт будет сохранён в этом браузере.</div>
+  <label class="field" for="regName">Придумай логин</label><input id="regName" autocomplete="username" maxlength="24" placeholder="От 3 до 24 символов">
+  <label class="field" for="regPass">Придумай пароль</label><input id="regPass" type="password" autocomplete="new-password" placeholder="Минимум 4 символа">
+  <label class="field" for="regPass2">Повтори пароль</label><input id="regPass2" type="password" autocomplete="new-password" placeholder="Повтори пароль">
+  <button class="primary full" id="registerBtn">Зарегистрироваться</button><div class="error" id="registerError"></div>
+  <button class="switch" id="toLogin">Уже есть аккаунт? Войти</button>
+ </div>
+ <div class="note">Бесплатный демо-проект. Не используй настоящий или важный пароль.</div>
+</div></section>
+<div class="app hidden" id="appView">
+ <aside class="sidebar"><div class="sidebrand"><div class="logo">🦦</div><div class="brandtext"><b>Выхухоль AI</b><div class="muted">версия 2.0</div></div></div>
+  <button class="navbtn active" id="newChat">✚ <span>Новый чат</span></button>
+  <button class="navbtn" id="clearChat">▤ <span>Очистить переписку</span></button>
+  <div class="sidebottom"><div class="userline" id="userLabel"></div><button class="logout" id="logout">↪ <span>Выйти</span></button></div>
+ </aside>
+ <section class="main"><div class="top"><h2>Чат с Выхухоль AI</h2><div class="status" id="onlineStatus">● Интернет включён</div></div>
+  <main class="chat" id="chat">
+   <div class="welcome" id="welcome"><div class="animal">🦦</div><h2>Привет! Я Выхухоль AI</h2><p>Задавай вопросы, проси объяснить сложную тему, придумать идею или найти справочную информацию.</p></div>
+   <div class="suggestions" id="suggestions"><button data-q="Расскажи интересные факты о космосе">Факты о космосе</button><button data-q="Объясни, что такое искусственный интеллект">Что такое ИИ?</button><button data-q="Придумай идею для видео на YouTube">Идея для видео</button><button data-q="Сколько будет 125 * 8?">Калькулятор</button></div>
+  </main>
+  <div class="composer"><form class="compose-row" id="chatForm"><input id="prompt" autocomplete="off" placeholder="Напиши свой вопрос..."><button class="primary">Отправить</button></form>
+   <div class="options"><label class="check"><input type="checkbox" id="internetToggle" checked> Искать справку в интернете (Wikipedia)</label><button class="toolbtn" id="helpBtn">Что я умею?</button></div>
+   <div class="note">Не настоящая большая нейросеть: ответы формируются локально и по открытым справочным источникам.</div>
+  </div>
+ </section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const USERS='vyh_ai_users_v2', SESSION='vyh_ai_session_v2', HISTORY='vyh_ai_history_v2';
+let currentUser=null, history=[];
+function users(){try{return JSON.parse(localStorage.getItem(USERS)||'{}')}catch{return {}}}
+function saveUsers(x){localStorage.setItem(USERS,JSON.stringify(x))}
+function showAuth(register=false){$('authView').classList.remove('hidden');$('appView').classList.add('hidden');$('loginPanel').classList.toggle('hidden',register);$('registerPanel').classList.toggle('hidden',!register)}
+function enter(name){currentUser=name;localStorage.setItem(SESSION,name);$('authView').classList.add('hidden');$('appView').classList.remove('hidden');$('userLabel').textContent='Аккаунт: '+name;loadHistory();renderHistory();$('prompt').focus()}
+$('toRegister').onclick=()=>showAuth(true);$('toLogin').onclick=()=>showAuth(false);
+$('registerBtn').onclick=()=>{let n=$('regName').value.trim(),p=$('regPass').value,p2=$('regPass2').value,e=$('registerError');e.textContent='';
+ if(!/^[a-zA-Z0-9_\u0400-\u04FF-]{3,24}$/.test(n)){e.textContent='Логин: 3–24 символа, буквы, цифры, _ или дефис.';return}
+ if(p.length<4){e.textContent='Пароль должен содержать минимум 4 символа.';return}
+ if(p!==p2){e.textContent='Пароли не совпадают.';return}
+ let u=users(),key=n.toLowerCase();if(u[key]){e.textContent='Такой логин уже занят в этом браузере.';return}
+ // Demo-only local account. Do not use a real/reused password.
+ u[key]={name:n,password:p};saveUsers(u);enter(n)};
+$('loginBtn').onclick=()=>{let n=$('loginName').value.trim(),p=$('loginPass').value,u=users()[n.toLowerCase()];$('loginError').textContent='';
+ if(!u||u.password!==p){$('loginError').textContent='Неверный логин или пароль.';return}enter(u.name)};
+$('logout').onclick=()=>{localStorage.removeItem(SESSION);currentUser=null;showAuth(false)};
+function historyKey(){return HISTORY+'_'+currentUser}
+function loadHistory(){try{history=JSON.parse(localStorage.getItem(historyKey())||'[]')}catch{history=[]}}
+function saveHistory(){localStorage.setItem(historyKey(),JSON.stringify(history.slice(-100)))}
+function addMessage(text,role,save=true){$('welcome').classList.add('hidden');$('suggestions').classList.add('hidden');let d=document.createElement('div');d.className='msg '+role;let n=document.createElement('div');n.className='msgname';n.textContent=role==='bot'?'Выхухоль AI':currentUser;let t=document.createElement('div');t.textContent=text;d.append(n,t);$('chat').append(d);$('chat').scrollTop=$('chat').scrollHeight;if(save){history.push({text,role});saveHistory()}}
+function renderHistory(){document.querySelectorAll('#chat .msg').forEach(x=>x.remove());if(!history.length){$('welcome').classList.remove('hidden');$('suggestions').classList.remove('hidden');return} $('welcome').classList.add('hidden');$('suggestions').classList.add('hidden');history.forEach(m=>addMessage(m.text,m.role,false))}
+function resetChat(){history=[];saveHistory();document.querySelectorAll('#chat .msg').forEach(x=>x.remove());$('welcome').classList.remove('hidden');$('suggestions').classList.remove('hidden')}
+$('newChat').onclick=resetChat;$('clearChat').onclick=resetChat;
+$('helpBtn').onclick=()=>send('Что ты умеешь?');
+function localAnswer(q){
+ let s=q.toLowerCase();
+ if(/^(привет|здравствуй|хай|добрый день)/.test(s))return 'Привет, '+currentUser+'! 🦦 Рад тебя видеть. Что хочешь узнать?';
+ if(/как дела|как ты/.test(s))return 'Отлично! Изучаю мир, сижу у воды и готов помогать 😄';
+ if(/выхухол/.test(s))return 'Русская выхухоль — редкое полуводное млекопитающее. У неё длинный подвижный нос, густой мех и сильный хвост. Она хорошо плавает, живёт у пресных водоёмов и питается водными беспозвоночными. Это один из самых необычных зверей Европы!';
+ if(/шутк|анекдот/.test(s))return 'Почему выхухоль никогда не теряет свои вещи? Потому что у неё всё под носом! 🦦';
+ if(/иде.*видео|видео.*иде|ролик|shorts/.test(s))return 'Идея: выхухоль находит на берегу загадочный смартфон. Он предсказывает погоду, но каждый прогноз оказывается про болото. В финале выясняется, что телефон принадлежит говорящему бобру.';
+ if(/что ты умеешь|помощь|возможност/.test(s))return 'Я могу поддержать простой разговор, рассказать о выхухоли, предложить идеи, объяснить некоторые общие темы, посчитать простые выражения и искать справочные статьи в Wikipedia, если включён интернет. Я пока не универсальная генеративная нейросеть.';
+ if(/кто ты|как тебя зовут/.test(s))return 'Я Выхухоль AI — бесплатный браузерный помощник. Сейчас я работаю как небольшой чат с локальными ответами и поиском справочной информации.';
+ if(/дата|сегодня|который час|время сейчас/.test(s))return 'Дата и время на твоём устройстве: '+new Date().toLocaleString('ru-RU')+'.';
+ if(/столица франци/.test(s))return 'Столица Франции — Париж.';
+ if(/столица германи/.test(s))return 'Столица Германии — Берлин.';
+ if(/столица россии/.test(s))return 'Столица России — Москва.';
+ if(/столица итали/.test(s))return 'Столица Италии — Рим.';
+ if(/столица великобритани|столица англи/.test(s))return 'Столица Великобритании — Лондон.';
+ if(/сколько будет|посчитай|вычисли|^[\d\s()+\-*/.,%х×÷:]+$/.test(s)){let expr=s.replace(/,/g,'.').replace(/[х×]/g,'*').replace(/[÷:]/g,'/').replace(/[^0-9+\-*/().%\s]/g,'');if(expr&&/[\d]/.test(expr)&&/^[\d\s()+\-*/.%]+$/.test(expr)){try{let v=Function('"use strict";return ('+expr+')')();if(Number.isFinite(v))return 'Ответ: '+v}catch{}}}
+ return null;
+}
+async function wikiSearch(q){
+ const clean=q.replace(/[?!.]+$/,'').trim();const url='https://ru.wikipedia.org/w/api.php?action=query&generator=search&gsrsearch='+encodeURIComponent(clean)+'&gsrlimit=1&gsrnamespace=0&prop=extracts&exintro=1&explaintext=1&format=json&origin=*';
+ const r=await fetch(url);if(!r.ok)throw Error('Не удалось связаться с Wikipedia');const data=await r.json();let pages=data.query?.pages;if(!pages)return null;let page=Object.values(pages)[0];let extract=(page.extract||'').trim();if(!extract)return null;return {title:page.title,text:extract.slice(0,1700),url:'https://ru.wikipedia.org/?curid='+page.pageid};
+}
+async function answer(q){
+ let a=localAnswer(q);if(a)return a;
+ if($('internetToggle').checked){
+  try{let result=await wikiSearch(q);if(result)return 'Нашёл справочную статью в Wikipedia:\n\n'+result.title+'\n\n'+result.text+'\n\nИсточник: '+result.url+'\n\nЭто краткая справка из энциклопедии, а не сгенерированный нейросетью ответ.';return 'В Wikipedia не нашлась подходящая статья. Попробуй сформулировать вопрос короче или точнее.'}
+  catch(e){return 'Не получилось подключиться к онлайн-источнику. Проверь интернет или попробуй позже. Локальные функции продолжают работать.'}
+ }
+ return 'Я пока не знаю точного ответа на этот вопрос. Включи «Искать справку в интернете» — попробую найти энциклопедическую статью. Для свободных ответов на любые темы понадобится подключение настоящей языковой модели.';
+}
+let busy=false;
+async function send(q){q=q.trim();if(!q||busy)return;addMessage(q,'user');$('prompt').value='';busy=true;let loading=document.createElement('div');loading.className='msg bot';loading.textContent='Выхухоль ищет ответ…';$('chat').append(loading);$('chat').scrollTop=$('chat').scrollHeight;
+ let result=await answer(q);loading.remove();addMessage(result,'bot');busy=false;$('prompt').focus()}
+$('chatForm').addEventListener('submit',e=>{e.preventDefault();send($('prompt').value)});
+$('suggestions').addEventListener('click',e=>{if(e.target.dataset.q)send(e.target.dataset.q)});
+$('internetToggle').addEventListener('change',()=>{$('onlineStatus').textContent=$('internetToggle').checked?'● Интернет включён':'● Локальный режим';$('onlineStatus').style.color=$('internetToggle').checked?'var(--green)':'var(--muted)'});
+const session=localStorage.getItem(SESSION);if(session&&users()[session.toLowerCase()])enter(users()[session.toLowerCase()].name);else showAuth(false);
+</script></body></html>
